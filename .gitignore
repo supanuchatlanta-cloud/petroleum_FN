@@ -1,0 +1,25 @@
+# Secrets (ห้ามอัปโหลดขึ้น git)
+.streamlit/secrets.toml
+secrets.toml
+*.json
+!package.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# VS Code / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.*
