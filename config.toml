@@ -1,0 +1,6 @@
+[client]
+# ซ่อนปุ่ม Fork / GitHub / เมนู ของ Streamlit สำหรับผู้ชมทั่วไป
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#1565C0"

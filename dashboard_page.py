@@ -7,7 +7,7 @@ import streamlit as st
 from data import REFRESH_SECONDS, load_data, summarize
 from ui import back_home, inject_css
 
-PALETTE = ["#2E7D32", "#1565C0", "#E8761B", "#8E24AA", "#00838F", "#C62828"]
+PALETTE = ["#C62828", "#1565C0", "#E8761B", "#8E24AA", "#00838F", "#2E7D32"]  # แดง, น้ำเงิน, ส้ม, ม่วง, เขียวน้ำเงิน, เขียว
 PERIODS = ["ทั้งหมด", "เดือนนี้", "เดือนที่แล้ว", "3 เดือนล่าสุด", "6 เดือนล่าสุด"]
 
 inject_css()
@@ -20,7 +20,11 @@ def fmt(v, nd=0) -> str:
 
 
 def style(fig, title: str):
-    fig.update_layout(title=title, height=340, margin=dict(l=8, r=8, t=52, b=8), legend_title_text="")
+    fig.update_layout(title=dict(text=title, font=dict(size=15)), height=340, margin=dict(l=8, r=8, t=52, b=8),
+                      legend_title_text="", dragmode=False)
+    # ล็อกไม่ให้ซูม/ลากโดยบังเอิญเวลาเลื่อนหน้าบนมือถือ
+    fig.update_xaxes(fixedrange=True)
+    fig.update_yaxes(fixedrange=True)
     # แกน x ที่เป็นเดือน (เช่น 2026-12) ต้องเป็นหมวดหมู่ ไม่งั้น Plotly ตีความเป็นวันที่แล้วแกนเพี้ยน
     xs = [x for tr in fig.data if getattr(tr, "x", None) is not None for x in tr.x]
     if xs and all(isinstance(x, str) and re.fullmatch(r"\d{4}-\d{2}", x) for x in xs):
@@ -107,7 +111,9 @@ def dashboard():
         if f.empty:
             c.caption("ยังคำนวณไม่ได้ว่าเติม 1 ลิตรวิ่งได้กี่ กม. (ต้องเติมอย่างน้อย 2 ครั้งและมีเลขไมล์)")
         else:
-            c.plotly_chart(style(px.line(f, x="วันที่", y="กม_ต่อลิตร", color="ทะเบียนรถ", markers=True),
+            c.plotly_chart(style(px.line(f, x="วันที่", y="กม_ต่อลิตร", color="ทะเบียนรถ", markers=True,
+                                         color_discrete_sequence=[cmap[who]] + [c for c in PALETTE if c != cmap[who]],
+                                         labels={"กม_ต่อลิตร": "กม. ต่อลิตร"}),
                                  "เติม 1 ลิตรวิ่งได้กี่ กม. (ยิ่งสูงยิ่งประหยัด)"))
             c.caption("📖 จุดสูง = เติมรอบนั้นประหยัด จุดต่ำลงเรื่อยๆ อาจแปลว่ารถควรเข้าเช็ก")
         p = d[d["ราคาต่อลิตร"].notna()].sort_values("วันที่")

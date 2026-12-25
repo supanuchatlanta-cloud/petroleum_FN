@@ -49,6 +49,8 @@ header[data-testid="stHeader"] { background: transparent; }
 
 /* มือถือ: ตัวเลขสรุปแสดง 2 ช่องต่อแถว แทนที่จะเรียงยาวลงมา */
 @media (max-width: 640px) {
+  /* ซ่อนแถบปุ่มของกราฟ (กล้อง/ซูม/ย้าย) ให้เหลือแต่กราฟ */
+  .modebar-container { display: none !important; }
   [class*="st-key-kpi_grid"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; gap: .5rem; }
   [class*="st-key-kpi_grid"] [data-testid="stColumn"] { min-width: calc(50% - .5rem) !important; flex: 1 1 calc(50% - .5rem) !important; }
 }
